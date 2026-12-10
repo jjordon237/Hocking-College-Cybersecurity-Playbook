@@ -6,15 +6,14 @@
 **Skills:** incident triage, evidence handling, endpoint and log analysis, threat-intelligence validation, escalation, and technical communication  
 **Crosscutting concepts:** Risk, Adversarial Thinking, Systems Thinking, Ethics, and Responsible AI  
 **Updated:** December 9, 2026  
-**Status:** Review draft. Final analyst approval and public publication are pending.
-
+**Status:** Final Draft v3.0
 ## Purpose and scope
 
-I built this playbook to explain how I would move from a suspicious finding to a supported decision. My Warzone RAT research showed me how much more evidence I would need beyond a malware name or hash. What changed as I worked through the course was the depth of that investigation: preserving volatile evidence, checking the approved systems, and explaining what the records actually support.
+I built this playbook to explain how I would move from a suspicious finding to a supported decision throughout a SOC analysis scenario such as Warzone RAT (AveMaria) trojan, Wireshark analysis, and Splunk lab. My Warzone RAT research showed me how much more evidence I would need beyond a malware name or hash. What changed as I worked through the course was the depth of that investigation: preserving volatile evidence, checking the approved systems, and explaining what the records actually support.
 
 The procedure applies to assigned endpoint alerts, suspicious files, and related network or access activity. My supervisor would define the systems, accounts, time window, and actions within my scope. I would follow the organization's incident-response plan and any authority already delegated to my role.
 
-I read the incident-handling module to understand how an investigation and response would proceed. This artifact records that method and my learning. It does not claim that I collected new incident evidence, investigated a real client, or completed the separate Week 8 labs that were removed from the roster.
+This artifact records that method and my learning of incident response parameters and plans typically used in the SOC environment. It does not claim that I collected new incident evidence, investigated a real client, or completed the separate Week 8 labs that were removed from the roster.
 
 ## Roles and authority
 
@@ -44,7 +43,7 @@ For each source I would retain the original, keep analysis in a separate working
 
 ### How I would use MITRE ATT&CK
 
-I would use reported behavior to decide what evidence to check next. For a Warzone RAT lead, [MITRE ATT&CK S0670](https://attack.mitre.org/software/S0670/) identifies useful leads such as startup persistence (T1547.001), PowerShell activity (T1059.001), and access to browser credentials (T1555.003). I would check the responsible process, account, time, and expected administrative activity before judging a finding. These behaviors do not identify a malware family by themselves.
+I would use reported behavior to decide what evidence to check next. For a Warzone RAT lead, [MITRE ATT&CK S0670](https://attack.mitre.org/software/S0670/) identifies useful leads such as startup persistence (T1547.001), PowerShell activity (T1059.001), and access to browser credentials (T1555.003). Specifically, I would focus on all Command-and-control (C2) traffic for suspicious outbound DNS traffic, unusual execution of processes, unauthorized modifications to the registry, or credential access changes. I would check the responsible process, account, time, and expected administrative activity before judging a finding. These behaviors do not identify a malware family by themselves.
 
 ## Decision table: investigate, escalate, or close
 
@@ -82,7 +81,7 @@ Next update or reopening trigger:
 Private evidence location and handling restrictions:
 ```
 
-If I had no record of an action being performed, I would say so. I would keep a proposed receiving role separate from a confirmed transfer of ownership.
+If I had no record of an action being performed, I would say so. Integrity within my position is tantamount. I would keep a proposed receiving role separate from a confirmed transfer of ownership.
 
 ## Original invented practice example
 
@@ -97,7 +96,7 @@ If I had no record of an action being performed, I would say so. I would keep a 
 | P-03 | At 09:13, a connection record associates PID 2140 with outbound traffic to an unfamiliar destination. The snapshot includes the process start context, but no payload content. | The process had a connection. The destination and purpose still need verification. |
 | P-04 | At 09:15, the change calendar shows scheduled updater maintenance, but the entry does not identify this file or process. | There is a possible legitimate explanation. The maintenance owner must corroborate the exact activity. |
 
-**My decision:** Continue the permitted checks and escalate an evidence request to the supervisor. I would request the process image hash, parent/creation record, antivirus timing, and confirmation from the maintenance owner. The records do not yet connect the running process to the quarantined file. I would ask about preserving available volatile evidence and follow the lead's response decision if active risk became apparent.
+**My decision:** I would continue the permitted checks and escalate an evidence request to the supervisor. I would request the process image hash, parent/creation record, antivirus timing, and confirmation from the maintenance owner. The records have not yet connected the running process to the quarantined file. I would ask about preserving available volatile evidence and follow the lead's response decision if active risk became apparent.
 
 **Example handoff:**
 
@@ -111,7 +110,7 @@ For evidence and response records, the same publication's RS.AN-06 and RS.AN-07 
 
 ## Limitations
 
-- Available records determine what I can conclude. A logging gap or no-match search does not prove an event never happened.
+- Available records determine what I can conclude. A logging gap or no-match search does not prove an event never happened, especially if logs were tampered.
 - An antivirus action, a reputation match, or an aggregate list of messages does not establish the complete execution timeline.
 - Encrypted packet metadata can support a connection observation without identifying its content or originating executable.
 - Memory acquisition and deeper forensic work require the proper tools, competence, authorization, and evidence-handling procedure.
